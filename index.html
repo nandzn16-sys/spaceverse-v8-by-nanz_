@@ -31,5 +31,40 @@ input{color:white!important}
 <input id="tanyaNova" placeholder="Tanya ke Nova..." style="width:65%;padding:12px;border-radius:12px;background:#1a0b4d">
 <button onclick="let q=document.getElementById('tanyaNova').value.toLowerCase();let j='Nova: Itu topik seru! Coba klik kartunya biar lengkap!';if(q.includes('rotasi'))j='Nova: Rotasi itu Bumi muter! 1x putaran = 24 jam = 1 hari!';if(q.includes('roket'))j='Nova: Roket terbang karena dorongan gas panas!';if(q.includes('big bang'))j='Nova: Big Bang itu ledakan awal alam semesta!';document.getElementById('chatNova').innerHTML=j">KIRIM →</button>
 </div>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{background:linear-gradient(135deg,#0f0529,#1a0b4d,#0a2a6b,#4c1d95)!important;color:white!important;font-family:sans-serif;text-align:center}
+.card{background:rgba(255,255,255,0.12)!important;border:2px solid #a855f7!important;border-radius:20px!important;box-shadow:0 0 20px #a855f7!important;color:white!important;padding:15px;margin:10px}
+.card b{color:#f0abfc!important}
+button{background:linear-gradient(90deg,#a855f7,#3b82f6)!important;color:white!important;border:none!important;border-radius:12px!important;padding:12px 18px;font-weight:bold!important}
+input{color:white!important}
+</style></head><body>
+
+<h1>🌌 GALAXY LEARN 🌌</h1>
+<p>NOVA V6 PRO - 700 FITUR!</p>
+
+<!-- FITUR C: SEARCH -->
+<input id="cari" placeholder="🔍 Cari 700 fitur... ketik Rotasi / Roket..." style="width:92%;padding:14px;border-radius:15px;border:2px solid #a855f7;background:#1a0b4d" oninput="let v=this.value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(v)?'':'none'})"><br>
+
+<!-- FITUR B: MODE -->
+<button onclick="document.body.style.background=document.body.style.background=='white'?'linear-gradient(135deg,#0f0529,#1a0b4d,#0a2a6b,#4c1d95)':'white'">🌗 GANTI MODE GELAP / TERANG</button>
+
+<!-- KARTU 700 -->
+<div class="card"><b>🔄 ROTASI BUMI</b><br><span>Kenapa Ada Siang Malam? Bumi Muter 24 Jam!</span><br><button>BUKA →</button></div>
+<div class="card"><b>🌍 REVOLUSI BUMI</b><br><span>Kenapa Ada Musim? Bumi Muterin Matahari!</span><br><button>BUKA →</button></div>
+<div class="card"><b>☀️ RADIASI MATAHARI</b><br><span>Panas Matahari Dari Mana?</span><br><button>BUKA →</button></div>
+<div class="card"><b>🚀 ROKET</b><br><span>Kenapa Roket Bisa Terbang?</span><br><button>BUKA →</button></div>
+<div class="card"><b>🌌 RUANG ANGKASA</b><br><span>Di Luar Angkasa Ada Apa?</span><br><button>BUKA →</button></div>
+<div class="card"><b>💥 SUPER PACK 700!</b><br><span>700 Fitur! Semua R Ada Disini!</span><br><button>BUKA 700 →</button></div>
+
+<!-- FITUR A: CHAT NOVA -->
+<div style="background:rgba(255,255,255,0.15);border:2px solid #a855f7;border-radius:20px;padding:15px;margin:10px">
+<b>🤖 CHAT NOVA V6 PRO</b><br>
+<div id="chatNova" style="background:black;color:#a5f3fc;padding:12px;border-radius:12px;margin:10px 0">Nova: Halo! Tanya apa aja! Ketik Rotasi, Roket, Big Bang!</div>
+<input id="tanyaNova" placeholder="Tanya ke Nova..." style="width:65%;padding:12px;border-radius:12px;background:#1a0b4d">
+<button onclick="let q=document.getElementById('tanyaNova').value.toLowerCase();let j='Nova: Itu topik seru! Coba klik kartunya biar lengkap!';if(q.includes('rotasi'))j='Nova: Rotasi itu Bumi muter! 1x putaran = 24 jam = 1 hari!';if(q.includes('roket'))j='Nova: Roket terbang karena dorongan gas panas!';if(q.includes('big bang'))j='Nova: Big Bang itu ledakan awal alam semesta!';document.getElementById('chatNova').innerHTML=j">KIRIM →</button>
+</div>
 
 </body></html>
+  
+
