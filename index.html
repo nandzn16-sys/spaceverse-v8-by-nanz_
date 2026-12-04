@@ -328,3 +328,20 @@ function hitungUmur(){
   document.getElementById('hasilUmur').innerHTML = hasil;
 }
 </script>
+
+
+<!-- FIX PALING BAWAH -->
+<style>
+  *{pointer-events:auto !important}
+  canvas, .stars{pointer-events:none !important}
+  button, input{position:relative !important; z-index:9999 !important}
+</style>
+<script>
+  // PAKSA TOMBOL NYALA LAGI
+  setTimeout(()=>{
+    document.querySelectorAll('button').forEach(b=>{
+      b.onclick = null;
+      b.style.pointerEvents='auto';
+    });
+  },500);
+      </script>
