@@ -299,3 +299,32 @@ try{
   btns.forEach(b=>{ b.onclick = function(){ tanyaNova(); } });
 }catch(e){}
 </script>
+
+
+<!-- KALKULATOR UMUR PLANET -->
+<section id="kalkulator" style="padding:15px;">
+<div style="background:rgba(255,255,255,.08);border:1px solid #00ffcc;border-radius:15px;padding:15px;text-align:center;">
+<h2>🪐 KALKULATOR UMUR PLANET</h2>
+<p style="font-size:13px;color:#ccc;">Mau tau umur lu kalo tinggal di planet lain?</p>
+<p style="margin:10px 0;">Umur lu di Bumi: <input id="umurBumi" type="number" placeholder="Contoh: 15" style="padding:8px;border-radius:8px;border:none;width:100px;text-align:center;font-size:16px;"></p>
+<button onclick="hitungUmur()" style="background:#00ffcc;color:#000;border:none;padding:10px 20px;border-radius:10px;font-weight:bold;cursor:pointer;">HITUNG UMUR GW! 🚀</button>
+<div id="hasilUmur" style="margin-top:15px;text-align:left;font-size:14px;line-height:1.8;"></div>
+</div>
+</section>
+<script>
+function hitungUmur(){
+  let u = document.getElementById('umurBumi').value;
+  if(!u || u<=0){ document.getElementById('hasilUmur').innerHTML="Masukin umur lu dulu dong! Contoh: 15"; return; }
+  let hasil = "🎉 HASILNYA, UMUR LU:<br>" +
+  "🌍 Bumi: " + u + " tahun<br>" +
+  "☿️ Merkurius: " + (u*4.15).toFixed(1) + " tahun<br>" +
+  "♀️ Venus: " + (u*1.62).toFixed(1) + " tahun<br>" +
+  "🔴 Mars: " + (u*0.53).toFixed(1) + " tahun<br>" +
+  "🟠 Jupiter: " + (u*0.08).toFixed(1) + " tahun<br>" +
+  "🪐 Saturnus: " + (u*0.03).toFixed(1) + " tahun<br>" +
+  "🔵 Uranus: " + (u*0.01).toFixed(1) + " tahun<br>" +
+  "🔷 Neptunus: " + (u*0.006).toFixed(1) + " tahun<br><br>" +
+  "Di Mars lu jadi lebih muda! Kalo di Merkurius lu jadi tua banget! 😂";
+  document.getElementById('hasilUmur').innerHTML = hasil;
+}
+</script>
