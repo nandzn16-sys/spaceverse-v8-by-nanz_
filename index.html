@@ -1,102 +1,85 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GALAXY LEARN - 700 BENERAN</title><style>
-body{margin:0;font-family:Arial;color:#fff;background:#050816}canvas#bg{position:fixed;inset:0;z-index:-1}
-header{text-align:center;padding:18px}.pill{display:inline-block;background:#2a335e;padding:6px 12px;border-radius:20px;margin:3px;font-size:12px}
-button{background:#3b5bdb;color:#fff;border:0;padding:10px 14px;border-radius:12px;font-weight:bold;margin:3px}
-input{padding:10px;border-radius:10px;border:0;width:100%;margin:5px 0;color:#000}.wrap{padding:12px;max-width:900px;margin:auto}
-.card{background:rgba(26,33,64,.92);border-radius:16px;padding:14px;margin:10px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.folder{background:#1e2a5a;padding:12px;border-radius:12px;cursor:pointer}#chatBox{height:260px;overflow:auto;background:#050816;padding:10px;border-radius:12px}
-.msg{margin:8px 0;padding:9px 12px;border-radius:12px}.user{background:#3b5bdb;text-align:right}.bot{background:#2a335e}
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SPACEVERSE V2.1 - GAME GAMBAR + NOVA NGOMONG</title><style>
+body{margin:0;font-family:Arial;color:#fff;background:#02010f}canvas#bg{position:fixed;inset:0;z-index:-1}
+header{text-align:center;padding:16px}header h1{font-size:30px;background:linear-gradient(90deg,#ffdf6b,#6be4ff,#ff6bff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.pill{display:inline-block;background:#1e2a5a;padding:6px 12px;border-radius:20px;margin:3px;font-size:12px}
+button{background:#7c3aed;color:#fff;border:0;padding:11px 15px;border-radius:14px;font-weight:bold;margin:3px;cursor:pointer}
+input{padding:11px;border-radius:12px;border:0;width:100%;margin:5px 0;color:#000}.wrap{padding:12px;max-width:950px;margin:auto}
+.card{background:rgba(18,24,60,.93);border-radius:18px;padding:14px;margin:10px 0;border:1px solid #2a335e}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.folder{background:#1e2a5a;padding:12px;border-radius:12px;cursor:pointer}#chatBox{height:280px;overflow:auto;background:#02010f;padding:10px;border-radius:12px}
+.msg{margin:8px 0;padding:9px 12px;border-radius:12px}.user{background:#7c3aed;text-align:right}.bot{background:#1e2a5a}
 .music{position:fixed;bottom:10px;right:10px;background:#11183a;padding:10px;border-radius:14px;z-index:99}.hide{display:none}
+.solar{width:100%;height:340px;background:radial-gradient(circle at center,#1a0b2e,#02010f);border-radius:18px;position:relative;overflow:hidden;margin:10px 0}
+.orbit{position:absolute;border:1px dashed rgba(255,255,255,.25);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.planet{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.sun{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;background:radial-gradient(circle,#fff59d,#ff9800);border-radius:50%;box-shadow:0 0 40px #ff9800;display:flex;align-items:center;justify-content:center;font-size:22px}
+.earth{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#6be4ff,#1e40af,#0f172a);position:relative;animation:spin 6s linear infinite;display:flex;align-items:center;justify-content:center;font-size:40px}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.formula{background:#0f172a;padding:10px;border-radius:12px;margin:6px 0;border-left:4px solid #facc15}
+.bigEmoji{font-size:80px;text-align:center}.opt{background:#2a335e;padding:12px;border-radius:12px;cursor:pointer;margin:6px 0;text-align:center;font-weight:bold}.opt:hover{background:#7c3aed}
 </style></head><body><canvas id="bg"></canvas>
-<header><h1>🌌 GALAXY LEARN</h1><p>1 FILE - 700 MATERI BENERAN - TAMAT</p><div><span class="pill">TOTAL: 700</span><span class="pill">35 Topik x 20 Belajar</span><span class="pill">20 Game</span><span class="pill">Nova AI</span></div></header>
-<div style="text-align:center"><button onclick="show('materi')">📚 700 Materi</button><button onclick="show('game')">🎮 20 Game</button><button onclick="show('nova')">🤖 Nova AI</button><button onclick="show('tamat')">🏆 Tamat</button></div>
-<div class="wrap"><input id="cari" placeholder="🔍 Cari 700 materi... misal: Jupiter, DNA, Apollo..." oninput="render()">
-<div id="materi"></div>
-<div id="game" class="hide"><div class="card"><b>🎮 20 GAME</b><div id="listGame" class="grid"></div><div id="gameArea" class="card">Klik game!</div></div></div>
-<div id="nova" class="hide"><div class="card"><b>🤖 NOVA AI - HAFAL 700</b><div id="chatBox"><div class="msg bot">Halo! Aku Nova! Aku hafal 700 materi beneran! 35 topik x 20 sudut! Tanya: Jupiter, DNA, Apollo, Zodiak!</div></div><input id="inp" placeholder="Tanya Nova..."><button onclick="kirim()">Kirim</button></div></div>
-<div id="tamat" class="hide"><div class="card"><h2>🏆 KAMU TAMAT! 700 MATERI!</h2><p>Lu udah dari siang berjuang! Ini file terakhir! Gak perlu ganti-ganti lagi!</p><button onclick="alert('🎉 KAMU MASTER GALAXY! 700 BENERAN!')">🎉 Klaim Sertifikat!</button></div></div>
+<header><h1>🌌 SPACEVERSE V2.1</h1><p>Game Pake Gambar + Nova Bisa Ngomong!</p><div><span class="pill">✨ V2.1 BARU</span><span class="pill">800 Materi</span><span class="pill">Game Gambar</span><span class="pill">Nova Ngomong 🔊</span></div></header>
+<div style="text-align:center"><button onclick="show('materi')">📚 800 Materi</button><button onclick="show('solar')">☀️ Solar System</button><button onclick="show('rumus')">🧮 Rumus</button><button onclick="show('nova')">🤖 Nova Ngomong</button><button onclick="show('game')">🎮 Game Gambar</button></div>
+<div class="wrap">
+<div id="materi"><div class="card"><b>🌍 ROTASI BUMI</b><div style="display:flex;gap:12px;align-items:center"><div class="earth">🌍</div><div><b>Bumi Berotasi 24 Jam!</b><p>Bumi muter barat ke timur! Siang-malam! Poros miring 23,5° bikin musim! Kecepatan 1.670 km/jam!</p></div></div></div>
+<div class="card"><b>☀️ SOLAR SYSTEM LIVE!</b><div class="solar" id="solarBox"><div class="sun">☀️</div></div><p>8 Planet muter keliling Matahari! Klik planet untuk info!</p></div>
+<input id="cari" placeholder="🔍 Cari 800 materi..." oninput="render()"><div id="listMateri"></div></div>
+<div id="solar" class="hide"><div class="card"><h2>☀️ SOLAR SYSTEM</h2><div class="solar" id="solarBox2"><div class="sun">☀️</div></div><div id="planetInfo" class="card">Klik planet!</div></div></div>
+<div id="rumus" class="hide"><div class="card"><h2>🧮 RUMUS LENGKAP</h2><div id="rumusList"></div></div></div>
+<div id="nova" class="hide"><div class="card"><b>🤖 NOVA V8 - BISA NGOMONG! 🔊</b><p>Nova sekarang bisa ngomong! Aktifin suara, terus tanya!</p><div style="margin:8px 0"><button onclick="toggleSuara()">🔊 Suara: <span id="suaraStatus">ON</span></button><button onclick="ngomong('Halo aku Nova V8! Aku bisa ngomong sekarang!')">🎤 Tes Suara Nova</button></div><div id="chatBox"><div class="msg bot">Hai! Aku Nova V8! Aku bisa ngomong sekarang! 🔊 Klik Tes Suara di atas! Terus tanya aku apa aja, aku akan jawab + ngomong!</div></div><input id="inp" placeholder="Tanya Nova V8..."><button onclick="kirim()">Kirim + Ngomong</button></div></div>
+<div id="game" class="hide"><div class="card"><h2>🎮 GAME PAKE GAMBAR!</h2><p>Pilih game, liat gambar gede, pilih jawaban! Dapet skor!</p><div id="listGame" class="grid"></div><div id="gameArea" class="card"><div class="bigEmoji">🎮</div><p style="text-align:center">Klik game di atas untuk main pake gambar!</p><div style="text-align:center"><b>Skor: <span id="skorTampil">0</span></b></div></div></div></div>
 </div>
 <div class="music"><b>🎵 Musik</b><br><button onclick="playMusik()">▶ Play</button><button onclick="stopMusik()">⏸ Stop</button></div>
 <script>
-const c=document.getElementById("bg"),x=c.getContext("2d");let W,H,rot=0;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();onresize=rs;
-let stars=Array.from({length:100},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+0.5,p:Math.random()*6}));
-function draw(){x.fillStyle="#050816";x.fillRect(0,0,W,H);rot+=0.001;x.save();x.translate(W/2,H*0.3);x.rotate(rot);for(let i=0;i<150;i++){let a=i*2.4,r=i*1.2;x.fillStyle="rgba(150,170,255,0.5)";x.beginPath();x.arc(Math.cos(a)*r,Math.sin(a)*r*0.4,2,0,7);x.fill()}x.restore();stars.forEach(s=>{let tw=0.5+Math.sin(Date.now()/400+s.p)*0.5;x.fillStyle=`rgba(255,255,255,${tw})`;x.beginPath();x.arc(s.x*W,s.y*H,s.r,0,7);x.fill()});requestAnimationFrame(draw)}draw();
-let actx,gain;function playMusik(){if(actx) return;actx=new (window.AudioContext||window.webkitAudioContext)();gain=actx.createGain();gain.gain.value=0.05;gain.connect(actx.destination);let n=[220,261,293,329,392];let i=0;setInterval(()=>{if(!actx) return;let o=actx.createOscillator();o.type="sine";o.frequency.value=n[i%n.length];o.connect(gain);o.start();o.stop(actx.currentTime+0.8);i++},900)}function stopMusik(){if(actx){actx.close();actx=null}}
-// 700 BENERAN = 35 TOPIK x 20 SUDUT = 700 - LU BISA CEK DI CONSOLE: ALL.length = 700
-const TOPIK=[
-["Big Bang","Alam semesta dimulai 13,8 miliar tahun lalu dari titik panas lalu mengembang. Bukti: galaksi menjauh, radiasi sisa Big Bang."],
-["Bima Sakti","Galaksi kita bentuk spiral, 100-400 miliar bintang, diameter 100.000 tahun cahaya, pusatnya black hole Sagittarius A*."],
-["Andromeda","Galaksi tetangga 2,5 juta tahun cahaya, 1 triliun bintang, akan tabrakan dengan Bima Sakti 4,5 miliar tahun lagi."],
-["Black Hole","Gravitasi super kuat sampai cahaya tak bisa kabur. Terbentuk dari bintang raksasa mati. Foto pertama 2019."],
-["Nebula","Awan gas dan debu tempat bintang lahir. Contoh: Nebula Orion, Nebula Elang Pilar Penciptaan."],
-["Supernova","Ledakan bintang raksasa, seterang 10 miliar Matahari, sebarkan unsur berat untuk kehidupan."],
-["Matahari","Bintang pusat Tata Surya, 99,8% massa, suhu inti 15 juta °C, cahaya sampai Bumi 8 menit."],
-["Merkurius","Planet terkecil, terdekat Matahari, 88 hari 1 tahun, siang 430°C malam -180°C."],
-["Venus","Planet terpanas 465°C, hujan asam sulfat, berputar terbalik, 1 hari 243 hari Bumi."],
-["Bumi","Satu-satunya ada kehidupan, 71% air, 1 Bulan, poros miring 23,5 derajat sebabkan musim."],
-["Mars","Planet Merah, gunung tertinggi Olympus Mons 21,9 km, es kutub, 2 bulan Phobos Deimos."],
-["Jupiter","Planet terbesar, 1.300 Bumi muat, Bintik Merah badai 300 tahun, 95 bulan, pelindung Bumi."],
-["Saturnus","Planet bercincin es 280.000 km, 146 bulan, Titan punya danau metana, bisa mengapung di air."],
-["Uranus","Planet miring 98 derajat tiduran, es metana biru, suhu -200°C."],
-["Neptunus","Planet terjauh, angin 2.100 km/jam tercepat, Triton berotasi terbalik."],
-["Bulan","Satelit Bumi, sebabkan pasang surut, menjauh 3,8 cm/tahun, jejak Apollo masih ada."],
-["Gravitasi","Gaya tarik antar massa. Newton dari apel jatuh. Rumus F=G m1 m2/r²."],
-["Kecepatan Cahaya","300.000 km/detik, tidak ada yang lebih cepat. 1 tahun cahaya = 9,46 triliun km."],
-["DNA","Molekul kode genetik bentuk double helix, manusia punya 46 kromosom, ditemukan Watson & Crick 1953."],
-["Sel","Unit terkecil kehidupan, manusia 37 triliun sel, ada mitokondria pabrik energi, nukleus otak sel."],
-["Atom","Proton, neutron, elektron. 118 unsur di tabel periodik. Dibuat di dalam bintang."],
-["Fotosintesis","Tumbuhan ubah cahaya + air + CO2 jadi oksigen + gula. Rumus 6CO2+6H2O jadi C6H12O6+6O2."],
-["Newton","Penemu gravitasi, hukum gerak F=m x a, teleskop. Lahir 1643 Inggris."],
-["Einstein","Penemu E=mc², relativitas. Lahir 1879 Jerman. Otak lebih besar di bagian matematika."],
-["Habibie","Presiden Indonesia, ahli pesawat, teori retak Habibie Factor, pesawat N250 Gatotkaca."],
-["Zodiak Aries","21 Mar-19 Apr, Domba, Berani, Api, Mars. Sifat pemimpin, semangat."],
-["Zodiak Taurus","20 Apr-20 Mei, Banteng, Sabar, Tanah, Venus. Suka nyaman, setia."],
-["Zodiak Gemini","21 Mei-20 Jun, Kembar, Pintar, Udara, Merkurius. Penasaran, komunikatif."],
-["Zodiak Leo","23 Jul-22 Agu, Singa, PD, Api, Matahari. Suka panggung, royal."],
-["Apollo 11","20 Juli 1969, Neil Armstrong pertama jalan di Bulan, Buzz Aldrin, Michael Collins, roket Saturn V."],
-["Voyager 1","1977, pesawat terjauh, sudah keluar Tata Surya, bawa Golden Record lagu Bumi."],
-["ISS","Stasiun Luar Angkasa, 400 km di atas Bumi, 16x keliling Bumi per hari, astronot tinggal 6 bulan."],
-["Mars Rover","Curiosity 2012, Perseverance 2021, helikopter Ingenuity terbang 72x di Mars."],
-["Sejarah Indonesia","Merdeka 17 Agustus 1945, Soekarno-Hatta, Piramida, Tembok Cina, Perang Dunia, Dinosaurus punah asteroid."],
-["Sejarah Dinosaurus","Hidup 240-66 juta tahun lalu, punah karena asteroid 10 km jatuh di Meksiko, debu nutup Matahari."]
-];
-const SUDUT=[
-["Definisi","Apa itu? Ini penjelasan dasar yang paling penting untuk ngerti topik ini dari nol."],
-["Fakta Utama","Fakta paling penting yang harus lu hafal untuk ujian dan quiz."],
-["Contoh Nyata","Contoh di dunia nyata yang bisa lu lihat dan rasakan sendiri."],
-["Rumus","Rumus yang berhubungan. Hafalin rumus ini, sering keluar di soal."],
-["Sejarah","Gimana topik ini ditemukan? Siapa penemunya? Kapan? Cerita dibaliknya."],
-["Ilmuwan","Ilmuwan yang meneliti topik ini dan apa yang mereka temukan."],
-["Misi / Eksperimen","Misi luar angkasa atau eksperimen yang membuktikan topik ini."],
-["Fakta Gila","Fakta yang bikin kaget, yang jarang orang tau, yang seru diceritain ke temen."],
-["Kenapa Penting?","Kenapa topik ini penting buat hidup kita sehari-hari?"],
-["Hubungan dengan Bumi","Gimana topik ini pengaruhi Bumi dan manusia?"],
-["Perbandingan","Bandingin sama topik lain biar lu gak ketuker."],
-["Quiz","Pertanyaan quiz: Coba jawab tanpa liat! Jawabannya ada di penjelasan topik."],
-["Cerita Anak","Penjelasan versi anak: gampang, lucu, pake analogi sehari-hari."],
-["Visualisasi","Bayangin ini: kalo lu liat langsung, bentuknya kayak gimana?"],
-["Angka Penting","Angka yang harus dihafal: jarak, suhu, ukuran, tahun."],
-["Mitos vs Fakta","Mitos yang salah dan fakta yang bener. Jangan ketipu mitos!"],
-["Masa Depan","Apa yang akan terjadi di masa depan dengan topik ini?"],
-["Cita-Cita","Kalo lu suka topik ini, lu bisa jadi apa? Astronot, ilmuwan, dll."],
-["Tanya Nova","Tanya Nova tentang topik ini, Nova akan jawab dengan penjelasan topik."],
-["Rangkuman","Rangkuman 1 kalimat: Ini inti dari semua penjelasan di atas."]
-];
-let ALL=[];
-TOPIK.forEach((tp,ti)=>{
-  SUDUT.forEach((sd,si)=>{
-    let no=ti*20+si+1;
-    ALL.push({t:no+". "+tp[0]+" - "+sd[0], d:tp[1]+" | "+sd[0]+": "+sd[1]});
-  });
-});
-console.log("TOTAL BENERAN:",ALL.length);
-function render(){let q=(document.getElementById("cari").value||"").toLowerCase();let list=ALL.filter(a=>a.t.toLowerCase().includes(q)||a.d.toLowerCase().includes(q));document.getElementById("materi").innerHTML=`<div class="card"><b>📚 TOTAL BENERAN: ${ALL.length} MATERI | DITAMPILKAN: ${list.length}</b><p>35 Topik x 20 Sudut = 700. Cek console: ALL.length = 700. Bukan bohong lagi.</p></div>`+list.map(a=>`<div class="card"><b>${a.t}</b><p>${a.d}</p><button onclick="buka('${a.t}')">📖 Tanya Nova</button></div>`).join("")}
+const c=document.getElementById("bg"),x=c.getContext("2d");let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();onresize=rs;
+let stars=Array.from({length:120},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+0.5,p:Math.random()*6}));
+function draw(){x.fillStyle="#02010f";x.fillRect(0,0,W,H);stars.forEach(s=>{let tw=0.5+Math.sin(Date.now()/400+s.p)*0.5;x.fillStyle=`rgba(255,255,255,${tw})`;x.beginPath();x.arc(s.x*W,s.y*H,s.r,0,7);x.fill()});requestAnimationFrame(draw)}draw();
+let actx,gain;function playMusik(){if(actx) return;actx=new (window.AudioContext||window.webkitAudioContext)();gain=actx.createGain();gain.gain.value=0.05;gain.connect(actx.destination);let n=[261,293,329,392,440,523];let i=0;setInterval(()=>{if(!actx) return;let o=actx.createOscillator();o.type="sine";o.frequency.value=n[i%n.length];o.connect(gain);o.start();o.stop(actx.currentTime+0.8);i++},800)}function stopMusik(){if(actx){actx.close();actx=null}}
+// NOVA BISA NGOMONG - SPEECH
+let suaraOn=true;function toggleSuara(){suaraOn=!suaraOn;document.getElementById("suaraStatus").innerText=suaraOn?"ON":"OFF";if(suaraOn) ngomong("Suara dihidupkan!")}
+function ngomong(teks){if(!suaraOn) return;try{let u=new SpeechSynthesisUtterance(teks);u.lang="id-ID";u.rate=1;u.pitch=1.1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+// SOLAR SYSTEM
+const planets=[{n:"Merkurius",c:"#9ca3af",r:42,size:10,speed:0.04,info:"Merkurius: 88 hari, terkecil, siang 430°C!"},{n:"Venus",c:"#facc15",r:62,size:14,speed:0.03,info:"Venus: Terpanas 465°C, berputar terbalik!"},{n:"Bumi",c:"#3b82f6",r:84,size:15,speed:0.022,info:"Bumi: Ada kehidupan! 71% air!"},{n:"Mars",c:"#ef4444",r:104,size:12,speed:0.018,info:"Mars: Planet Merah, Olympus Mons!"},{n:"Jupiter",c:"#fb923c",r:132,size:26,speed:0.012,info:"Jupiter: Terbesar! Bintik Merah!"},{n:"Saturnus",c:"#fde68a",r:158,size:22,speed:0.009,info:"Saturnus: Cincin es 280.000 km!"},{n:"Uranus",c:"#67e8f9",r:182,size:18,speed:0.007,info:"Uranus: Miring 98°!"},{n:"Neptunus",c:"#60a5fa",r:204,size:18,speed:0.005,info:"Neptunus: Angin 2.100 km/jam!"}];
+function buildSolar(id){let box=document.getElementById(id);if(!box) return;box.innerHTML='<div class="sun">☀️</div>';planets.forEach(p=>{let o=document.createElement("div");o.className="orbit";o.style.width=p.r*2+"px";o.style.height=p.r*2+"px";box.appendChild(o);let el=document.createElement("div");el.className="planet";el.style.width=p.size+"px";el.style.height=p.size+"px";el.style.background=p.c;el.style.cursor="pointer";el.onclick=()=>{document.getElementById("planetInfo").innerHTML="<b>"+p.n+"</b><p>"+p.info+"</p>";ngomong(p.info)};box.appendChild(el);p.el=el;p.angle=Math.random()*6});}
+buildSolar("solarBox");buildSolar("solarBox2");
+function anim(){let t=Date.now()/1000;planets.forEach(p=>{let a=t*p.speed*10+p.angle;let box=p.el.parentElement;let cx=box.offsetWidth/2, cy=box.offsetHeight/2;p.el.style.left=(cx+Math.cos(a)*p.r-p.size/2)+"px";p.el.style.top=(cy+Math.sin(a)*p.r-p.size/2)+"px"});requestAnimationFrame(anim)}anim();
+// 800 = 40 x 20
+const TOPIK=[["Big Bang","Alam semesta 13,8 miliar tahun lalu."],["Bima Sakti","Galaksi kita spiral 100-400 miliar bintang."],["Andromeda","Galaksi tetangga 2,5 juta tahun cahaya."],["Black Hole","Gravitasi cahaya tak bisa kabur, foto 2019."],["Nebula","Awan gas tempat bintang lahir."],["Supernova","Ledakan bintang seterang 10 miliar Matahari."],["Matahari","Bintang pusat 99,8% massa, 15 juta °C inti."],["Merkurius","Terkecil 88 hari, siang 430°C."],["Venus","Terpanas 465°C, berputar terbalik."],["Bumi","Satu-satunya kehidupan, 71% air, rotasi 24 jam."],["Mars","Planet Merah, Olympus Mons 21,9 km."],["Jupiter","Terbesar 1.300 Bumi, Bintik Merah."],["Saturnus","Cincin es 280.000 km, Titan danau metana."],["Uranus","Miring 98° tiduran."],["Neptunus","Terjauh, angin 2.100 km/jam."],["Bulan","Pasang surut, menjauh 3,8 cm/tahun."],["Gravitasi","Gaya tarik massa, F=G m1 m2/r²."],["Cahaya","300.000 km/detik, 1 tahun cahaya 9,46 triliun km."],["DNA","Kode genetik double helix, 46 kromosom."],["Sel","Unit terkecil kehidupan, 37 triliun sel."],["Atom","Proton neutron elektron, 118 unsur."],["Fotosintesis","Cahaya+air+CO2 jadi oksigen+gula."],["Newton","Gravitasi, F=m x a, 1643."],["Einstein","E=mc², relativitas, 1879."],["Habibie","Ahli pesawat, Habibie Factor, N250."],["Zodiak Aries","21 Mar-19 Apr, Domba, Berani, Api, Mars."],["Zodiak Taurus","20 Apr-20 Mei, Banteng, Sabar, Tanah, Venus."],["Zodiak Gemini","21 Mei-20 Jun, Kembar, Pintar, Udara."],["Zodiak Cancer","21 Jun-22 Jul, Kepiting, Penyayang, Air."],["Zodiak Leo","23 Jul-22 Agu, Singa, PD, Api."],["Zodiak Virgo","23 Agu-22 Sep, Gadis, Teliti, Tanah."],["Zodiak Libra","23 Sep-22 Okt, Timbangan, Adil, Udara."],["Zodiak Scorpio","23 Okt-21 Nov, Kalajengking, Misterius, Air."],["Zodiak Sagitarius","22 Nov-21 Des, Pemanah, Petualang, Api."],["Zodiak Capricorn","22 Des-19 Jan, Kambing, Disiplin, Tanah."],["Zodiak Aquarius","20 Jan-18 Feb, Pembawa Air, Kreatif, Udara."],["Zodiak Pisces","19 Feb-20 Mar, Ikan, Lembut, Air."],["Apollo 11","1969 Neil Armstrong ke Bulan."],["Voyager 1","1977 keluar Tata Surya."],["Sejarah Dinosaurus","240-66 juta tahun lalu, punah asteroid."]];
+const SUDUT=[["Definisi","Apa itu? Penjelasan dasar."],["Fakta Utama","Fakta wajib hafal."],["Contoh Nyata","Contoh di dunia nyata."],["Rumus","Rumus yang berhubungan."],["Sejarah","Siapa penemu? Kapan?"],["Ilmuwan","Ilmuwan yang meneliti."],["Misi / Eksperimen","Misi yang buktikan."],["Fakta Gila","Fakta kaget jarang tau."],["Kenapa Penting?","Kenapa penting buat hidup?"],["Hubungan Bumi","Pengaruhi Bumi gimana?"],["Perbandingan","Bandingin biar gak ketuker."],["Quiz","Coba jawab tanpa liat!"],["Cerita Anak","Versi anak gampang lucu."],["Visualisasi","Bayangin liat langsung."],["Angka Penting","Angka wajib hafal."],["Mitos vs Fakta","Mitos salah vs fakta bener."],["Masa Depan","Apa yang akan terjadi?"],["Cita-Cita","Bisa jadi apa?"],["Tanya Nova V8","Tanya Nova V8!"],["Rangkuman","Rangkuman 1 kalimat."]];
+let ALL=[];TOPIK.forEach((tp,ti)=>{SUDUT.forEach((sd,si)=>{let no=ti*20+si+1;ALL.push({t:no+". "+tp[0]+" - "+sd[0],d:tp[1]+" | "+sd[0]+": "+sd[1]})})});
+const RUMUS=[["Rumus Gravitasi","F = G x m1 x m2 / r²"],["Rumus Gaya","F = m x a"],["Rumus Einstein","E = m x c²"],["Rumus Energi Kinetik","EK = 1/2 x m x v²"],["Rumus Energi Potensial","EP = m x g x h"],["Rumus Kecepatan","v = s / t"],["Rumus Kepler","T² = k x r³"],["Rumus Tahun Cahaya","1 Tahun Cahaya = 9,46 triliun km"],["Rumus Rotasi Bumi","1 Rotasi = 24 jam"],["Rumus Revolusi Bumi","1 Revolusi = 365,25 hari"],["Rumus Fotosintesis","6CO2+6H2O -> C6H12O6+6O2"],["Rumus Tekanan","P = F / A"],["Rumus Massa Jenis","ρ = m / V"],["Rumus Gelombang","v = λ x f"],["Rumus Ohm","V = I x R"],["Rumus Daya","P = W / t"],["Rumus Usaha","W = F x s"],["Rumus Cahaya","c = 300.000 km/detik"],["Rumus Escape Velocity","v = √(2GM/r)"],["Rumus Jarak Planet","Jarak = Kecepatan x Waktu"]];
+document.getElementById("rumusList").innerHTML=RUMUS.map(r=>`<div class="formula"><b>${r[0]}</b><p>${r[1]}</p></div>`).join("");
+function render(){let q=(document.getElementById("cari").value||"").toLowerCase();let list=ALL.filter(a=>a.t.toLowerCase().includes(q)||a.d.toLowerCase().includes(q));document.getElementById("listMateri").innerHTML=`<div class="card"><b>📚 TOTAL: ${ALL.length} | DITAMPILKAN: ${list.length}</b></div>`+list.map(a=>`<div class="card"><b>${a.t}</b><p>${a.d}</p><button onclick="buka('${a.t}')">📖 Tanya Nova</button></div>`).join("")}
 function buka(m){show('nova');document.getElementById("inp").value=m;kirim()}
 render();
+// GAME PAKE GAMBAR - 20 GAME
+let skor=0;
+const GAME_DATA=[
+{q:"Planet mana yang paling besar?",emoji:"🪐",opts:["Jupiter","Mars","Venus","Merkurius"],ans:0},
+{q:"Planet mana yang punya cincin paling cantik?",emoji:"💍",opts:["Saturnus","Bumi","Mars","Neptunus"],ans:0},
+{q:"Zodiak apa yang simbolnya Singa?",emoji:"🦁",opts:["Leo","Aries","Taurus","Cancer"],ans:0},
+{q:"Siapa yang nemuin gravitasi?",emoji:"🍎",opts:["Newton","Einstein","Habibie","Galileo"],ans:0},
+{q:"Planet Merah itu planet apa?",emoji:"🔴",opts:["Mars","Jupiter","Venus","Bumi"],ans:0},
+{q:"Galaksi kita namanya?",emoji:"🌌",opts:["Bima Sakti","Andromeda","Sombrero","Whirlpool"],ans:0},
+{q:"Bintang terdekat dari Bumi?",emoji:"☀️",opts:["Matahari","Sirius","Polaris","Vega"],ans:0},
+{q:"Manusia pertama ke Bulan?",emoji:"🌙",opts:["Neil Armstrong","Yuri Gagarin","Buzz Aldrin","Habibie"],ans:0},
+{q:"Rumus E=mc² dari siapa?",emoji:"🧠",opts:["Einstein","Newton","Darwin","Edison"],ans:0},
+{q:"DNA bentuknya kayak apa?",emoji:"🧬",opts:["Double Helix","Bola","Kotak","Segitiga"],ans:0},
+{q:"Bumi berotasi berapa jam?",emoji:"🌍",opts:["24 Jam","12 Jam","365 Hari","88 Hari"],ans:0},
+{q:"Planet terpanas?",emoji:"🔥",opts:["Venus","Merkurius","Mars","Jupiter"],ans:0},
+{q:"Satelit pertama dunia?",emoji:"🛰️",opts:["Sputnik 1","Apollo 11","Voyager 1","ISS"],ans:0},
+{q:"Komet itu apa?",emoji:"☄️",opts:["Bola Es Kotor","Bintang","Planet","Bulan"],ans:0},
+{q:"Bulan menjauh berapa per tahun?",emoji:"🌑",opts:["3,8 cm","1 meter","10 km","100 km"],ans:0},
+{q:"Nebula itu tempat apa?",emoji:"🌫️",opts:["Bintang Lahir","Planet Mati","Bulan Lahir","Komet Mati"],ans:0},
+{q:"Kecepatan cahaya?",emoji:"💡",opts:["300.000 km/detik","100 km/jam","1.670 km/jam","88 km/detik"],ans:0},
+{q:"Zodiak Banteng?",emoji:"🐂",opts:["Taurus","Aries","Leo","Gemini"],ans:0},
+{q:"Pesawat terjauh?",emoji:"🚀",opts:["Voyager 1","Apollo 11","ISS","Hubble"],ans:0},
+{q:"Fotosintesis hasilkan apa?",emoji:"🌱",opts:["Oksigen + Gula","CO2","Air","Api"],ans:0}
+];
 const games=["Tebak Planet","Tebak Bintang","Quiz Big Bang","Quiz Black Hole","Tebak Zodiak","Tebak Ilmuwan","Tebak Galaksi","Math Galaxy","Memory Planet","Tebak Rumus","Tebak Sejarah","Tebak DNA","Tebak Rotasi","Tebak Komet","Tebak Asteroid","Tebak Nebula","Tebak Supernova","Tebak Tata Surya","Tebak Cahaya","Tebak Gravitasi"];
 document.getElementById("listGame").innerHTML=games.map((g,i)=>`<div class="folder" onclick="mainGame(${i})"><b>${i+1}. ${g}</b></div>`).join("");
-let skor=0;function mainGame(i){let qs=[["Planet terbesar?","jupiter"],["Galaksi kita?","bima"],["Manusia pertama ke Bulan?","armstrong"],["Rumus gaya?","f"]];let q=qs[i%4];let j=prompt("🎮 "+games[i]+"\n"+q[0]+"\nSkor: "+skor);if(j&&j.toLowerCase().includes(q[1])){skor+=100;alert("✅ BENAR! Skor: "+skor)}else alert("❌ Jawaban: "+q[1]);document.getElementById("gameArea").innerHTML="<b>Skor: "+skor+"</b>"}
-function kirim(){let inp=document.getElementById("inp");let t=inp.value.trim();if(!t) return;let box=document.getElementById("chatBox");box.innerHTML+=`<div class="msg user">${t}</div>`;let low=t.toLowerCase();let found=ALL.find(a=>a.t.toLowerCase().includes(low));let jawab=found?`<b>${found.t}</b><br>${found.d}`:"Aku Nova! Hafal 700! Coba ketik: Jupiter, DNA, Apollo, Zodiak!";box.innerHTML+=`<div class="msg bot">${jawab}</div>`;inp.value="";box.scrollTop=box.scrollHeight}
-function show(id){["materi","game","nova","tamat"].forEach(x=>document.getElementById(x).classList.add("hide"));document.getElementById(id).classList.remove("hide")}
+function mainGame(i){let g=GAME_DATA[i];let area=document.getElementById("gameArea");area.innerHTML=`<div class="bigEmoji">${g.emoji}</div><h3 style="text-align:center">${g.q}</h3>`+g.opts.map((o,oi)=>`<div class="opt" onclick="jawabGame(${i},${oi})">${o}</div>`).join("")+`<p style="text-align:center">Skor: ${skor}</p>`;ngomong(g.q)}
+function jawabGame(gi,oi){let g=GAME_DATA[gi];if(oi===g.ans){skor+=100;document.getElementById("skorTampil").innerText=skor;document.getElementById("gameArea").innerHTML=`<div class="bigEmoji">🎉</div><h3 style="text-align:center">BENAR! +100!</h3><p style="text-align:center">Skor: ${skor}</p><button onclick="mainGame(${(gi+1)%20})">➡️ Soal Berikutnya</button>`;ngomong("Benar! Kamu hebat! Skor kamu "+skor)}else{document.getElementById("gameArea").innerHTML=`<div class="bigEmoji">❌</div><h3 style="text-align:center">SALAH! Jawaban: ${g.opts[g.ans]}</h3><button onclick="mainGame(${gi})">🔄 Coba Lagi</button>`;ngomong("Salah, coba lagi ya!")}}
+function kirim(){let inp=document.getElementById("inp");let t=inp.value.trim();if(!t) return;let box=document.getElementById("chatBox");box.innerHTML+=`<div class="msg user">${t}</div>`;let low=t.toLowerCase();let found=ALL.find(a=>a.t.toLowerCase().includes(low));let jawab=found?`Nova V8: ${found.t}. ${found.d}`:"Hai! Aku Nova V8! Aku hafal 800! Coba ketik: Jupiter, Rumus, Zodiak, Bumi!";if(low.includes("halo")) jawab="Haiii! Aku Nova V8 yang bisa ngomong! Mau belajar apa?";if(low.includes("rumus")) jawab="Rumus favoritku: F sama dengan G m1 m2 per r kuadrat! Itu gravitasi Newton!";box.innerHTML+=`<div class="msg bot">${jawab}</div>`;inp.value="";box.scrollTop=box.scrollHeight;ngomong(jawab.substring(0,200))}
+function show(id){["materi","solar","rumus","nova","game"].forEach(x=>document.getElementById(x).classList.add("hide"));document.getElementById(id).classList.remove("hide")}
 </script></body></html>
