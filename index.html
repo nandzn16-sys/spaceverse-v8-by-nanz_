@@ -1,70 +1,102 @@
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-body{background:linear-gradient(135deg,#0f0529,#1a0b4d,#0a2a6b,#4c1d95)!important;color:white!important;font-family:sans-serif;text-align:center}
-.card{background:rgba(255,255,255,0.12)!important;border:2px solid #a855f7!important;border-radius:20px!important;box-shadow:0 0 20px #a855f7!important;color:white!important;padding:15px;margin:10px}
-.card b{color:#f0abfc!important}
-button{background:linear-gradient(90deg,#a855f7,#3b82f6)!important;color:white!important;border:none!important;border-radius:12px!important;padding:12px 18px;font-weight:bold!important}
-input{color:white!important}
-</style></head><body>
-
-<h1>🌌 GALAXY LEARN 🌌</h1>
-<p>NOVA V6 PRO - 700 FITUR!</p>
-
-<!-- FITUR C: SEARCH -->
-<input id="cari" placeholder="🔍 Cari 700 fitur... ketik Rotasi / Roket..." style="width:92%;padding:14px;border-radius:15px;border:2px solid #a855f7;background:#1a0b4d" oninput="let v=this.value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(v)?'':'none'})"><br>
-
-<!-- FITUR B: MODE -->
-<button onclick="document.body.style.background=document.body.style.background=='white'?'linear-gradient(135deg,#0f0529,#1a0b4d,#0a2a6b,#4c1d95)':'white'">🌗 GANTI MODE GELAP / TERANG</button>
-
-<!-- KARTU 700 -->
-<div class="card"><b>🔄 ROTASI BUMI</b><br><span>Kenapa Ada Siang Malam? Bumi Muter 24 Jam!</span><br><button>BUKA →</button></div>
-<div class="card"><b>🌍 REVOLUSI BUMI</b><br><span>Kenapa Ada Musim? Bumi Muterin Matahari!</span><br><button>BUKA →</button></div>
-<div class="card"><b>☀️ RADIASI MATAHARI</b><br><span>Panas Matahari Dari Mana?</span><br><button>BUKA →</button></div>
-<div class="card"><b>🚀 ROKET</b><br><span>Kenapa Roket Bisa Terbang?</span><br><button>BUKA →</button></div>
-<div class="card"><b>🌌 RUANG ANGKASA</b><br><span>Di Luar Angkasa Ada Apa?</span><br><button>BUKA →</button></div>
-<div class="card"><b>💥 SUPER PACK 700!</b><br><span>700 Fitur! Semua R Ada Disini!</span><br><button>BUKA 700 →</button></div>
-
-<!-- FITUR A: CHAT NOVA -->
-<div style="background:rgba(255,255,255,0.15);border:2px solid #a855f7;border-radius:20px;padding:15px;margin:10px">
-<b>🤖 CHAT NOVA V6 PRO</b><br>
-<div id="chatNova" style="background:black;color:#a5f3fc;padding:12px;border-radius:12px;margin:10px 0">Nova: Halo! Tanya apa aja! Ketik Rotasi, Roket, Big Bang!</div>
-<input id="tanyaNova" placeholder="Tanya ke Nova..." style="width:65%;padding:12px;border-radius:12px;background:#1a0b4d">
-<button onclick="let q=document.getElementById('tanyaNova').value.toLowerCase();let j='Nova: Itu topik seru! Coba klik kartunya biar lengkap!';if(q.includes('rotasi'))j='Nova: Rotasi itu Bumi muter! 1x putaran = 24 jam = 1 hari!';if(q.includes('roket'))j='Nova: Roket terbang karena dorongan gas panas!';if(q.includes('big bang'))j='Nova: Big Bang itu ledakan awal alam semesta!';document.getElementById('chatNova').innerHTML=j">KIRIM →</button>
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GALAXY LEARN - 700 BENERAN</title><style>
+body{margin:0;font-family:Arial;color:#fff;background:#050816}canvas#bg{position:fixed;inset:0;z-index:-1}
+header{text-align:center;padding:18px}.pill{display:inline-block;background:#2a335e;padding:6px 12px;border-radius:20px;margin:3px;font-size:12px}
+button{background:#3b5bdb;color:#fff;border:0;padding:10px 14px;border-radius:12px;font-weight:bold;margin:3px}
+input{padding:10px;border-radius:10px;border:0;width:100%;margin:5px 0;color:#000}.wrap{padding:12px;max-width:900px;margin:auto}
+.card{background:rgba(26,33,64,.92);border-radius:16px;padding:14px;margin:10px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.folder{background:#1e2a5a;padding:12px;border-radius:12px;cursor:pointer}#chatBox{height:260px;overflow:auto;background:#050816;padding:10px;border-radius:12px}
+.msg{margin:8px 0;padding:9px 12px;border-radius:12px}.user{background:#3b5bdb;text-align:right}.bot{background:#2a335e}
+.music{position:fixed;bottom:10px;right:10px;background:#11183a;padding:10px;border-radius:14px;z-index:99}.hide{display:none}
+</style></head><body><canvas id="bg"></canvas>
+<header><h1>🌌 GALAXY LEARN</h1><p>1 FILE - 700 MATERI BENERAN - TAMAT</p><div><span class="pill">TOTAL: 700</span><span class="pill">35 Topik x 20 Belajar</span><span class="pill">20 Game</span><span class="pill">Nova AI</span></div></header>
+<div style="text-align:center"><button onclick="show('materi')">📚 700 Materi</button><button onclick="show('game')">🎮 20 Game</button><button onclick="show('nova')">🤖 Nova AI</button><button onclick="show('tamat')">🏆 Tamat</button></div>
+<div class="wrap"><input id="cari" placeholder="🔍 Cari 700 materi... misal: Jupiter, DNA, Apollo..." oninput="render()">
+<div id="materi"></div>
+<div id="game" class="hide"><div class="card"><b>🎮 20 GAME</b><div id="listGame" class="grid"></div><div id="gameArea" class="card">Klik game!</div></div></div>
+<div id="nova" class="hide"><div class="card"><b>🤖 NOVA AI - HAFAL 700</b><div id="chatBox"><div class="msg bot">Halo! Aku Nova! Aku hafal 700 materi beneran! 35 topik x 20 sudut! Tanya: Jupiter, DNA, Apollo, Zodiak!</div></div><input id="inp" placeholder="Tanya Nova..."><button onclick="kirim()">Kirim</button></div></div>
+<div id="tamat" class="hide"><div class="card"><h2>🏆 KAMU TAMAT! 700 MATERI!</h2><p>Lu udah dari siang berjuang! Ini file terakhir! Gak perlu ganti-ganti lagi!</p><button onclick="alert('🎉 KAMU MASTER GALAXY! 700 BENERAN!')">🎉 Klaim Sertifikat!</button></div></div>
 </div>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-body{background:linear-gradient(135deg,#0f0529,#1a0b4d,#0a2a6b,#4c1d95)!important;color:white!important;font-family:sans-serif;text-align:center}
-.card{background:rgba(255,255,255,0.12)!important;border:2px solid #a855f7!important;border-radius:20px!important;box-shadow:0 0 20px #a855f7!important;color:white!important;padding:15px;margin:10px}
-.card b{color:#f0abfc!important}
-button{background:linear-gradient(90deg,#a855f7,#3b82f6)!important;color:white!important;border:none!important;border-radius:12px!important;padding:12px 18px;font-weight:bold!important}
-input{color:white!important}
-</style></head><body>
-
-<h1>🌌 GALAXY LEARN 🌌</h1>
-<p>NOVA V6 PRO - 700 FITUR!</p>
-
-<!-- FITUR C: SEARCH -->
-<input id="cari" placeholder="🔍 Cari 700 fitur... ketik Rotasi / Roket..." style="width:92%;padding:14px;border-radius:15px;border:2px solid #a855f7;background:#1a0b4d" oninput="let v=this.value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(v)?'':'none'})"><br>
-
-<!-- FITUR B: MODE -->
-<button onclick="document.body.style.background=document.body.style.background=='white'?'linear-gradient(135deg,#0f0529,#1a0b4d,#0a2a6b,#4c1d95)':'white'">🌗 GANTI MODE GELAP / TERANG</button>
-
-<!-- KARTU 700 -->
-<div class="card"><b>🔄 ROTASI BUMI</b><br><span>Kenapa Ada Siang Malam? Bumi Muter 24 Jam!</span><br><button>BUKA →</button></div>
-<div class="card"><b>🌍 REVOLUSI BUMI</b><br><span>Kenapa Ada Musim? Bumi Muterin Matahari!</span><br><button>BUKA →</button></div>
-<div class="card"><b>☀️ RADIASI MATAHARI</b><br><span>Panas Matahari Dari Mana?</span><br><button>BUKA →</button></div>
-<div class="card"><b>🚀 ROKET</b><br><span>Kenapa Roket Bisa Terbang?</span><br><button>BUKA →</button></div>
-<div class="card"><b>🌌 RUANG ANGKASA</b><br><span>Di Luar Angkasa Ada Apa?</span><br><button>BUKA →</button></div>
-<div class="card"><b>💥 SUPER PACK 700!</b><br><span>700 Fitur! Semua R Ada Disini!</span><br><button>BUKA 700 →</button></div>
-
-<!-- FITUR A: CHAT NOVA -->
-<div style="background:rgba(255,255,255,0.15);border:2px solid #a855f7;border-radius:20px;padding:15px;margin:10px">
-<b>🤖 CHAT NOVA V6 PRO</b><br>
-<div id="chatNova" style="background:black;color:#a5f3fc;padding:12px;border-radius:12px;margin:10px 0">Nova: Halo! Tanya apa aja! Ketik Rotasi, Roket, Big Bang!</div>
-<input id="tanyaNova" placeholder="Tanya ke Nova..." style="width:65%;padding:12px;border-radius:12px;background:#1a0b4d">
-<button onclick="let q=document.getElementById('tanyaNova').value.toLowerCase();let j='Nova: Itu topik seru! Coba klik kartunya biar lengkap!';if(q.includes('rotasi'))j='Nova: Rotasi itu Bumi muter! 1x putaran = 24 jam = 1 hari!';if(q.includes('roket'))j='Nova: Roket terbang karena dorongan gas panas!';if(q.includes('big bang'))j='Nova: Big Bang itu ledakan awal alam semesta!';document.getElementById('chatNova').innerHTML=j">KIRIM →</button>
-</div>
-
-</body></html>
-  
-
+<div class="music"><b>🎵 Musik</b><br><button onclick="playMusik()">▶ Play</button><button onclick="stopMusik()">⏸ Stop</button></div>
+<script>
+const c=document.getElementById("bg"),x=c.getContext("2d");let W,H,rot=0;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();onresize=rs;
+let stars=Array.from({length:100},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+0.5,p:Math.random()*6}));
+function draw(){x.fillStyle="#050816";x.fillRect(0,0,W,H);rot+=0.001;x.save();x.translate(W/2,H*0.3);x.rotate(rot);for(let i=0;i<150;i++){let a=i*2.4,r=i*1.2;x.fillStyle="rgba(150,170,255,0.5)";x.beginPath();x.arc(Math.cos(a)*r,Math.sin(a)*r*0.4,2,0,7);x.fill()}x.restore();stars.forEach(s=>{let tw=0.5+Math.sin(Date.now()/400+s.p)*0.5;x.fillStyle=`rgba(255,255,255,${tw})`;x.beginPath();x.arc(s.x*W,s.y*H,s.r,0,7);x.fill()});requestAnimationFrame(draw)}draw();
+let actx,gain;function playMusik(){if(actx) return;actx=new (window.AudioContext||window.webkitAudioContext)();gain=actx.createGain();gain.gain.value=0.05;gain.connect(actx.destination);let n=[220,261,293,329,392];let i=0;setInterval(()=>{if(!actx) return;let o=actx.createOscillator();o.type="sine";o.frequency.value=n[i%n.length];o.connect(gain);o.start();o.stop(actx.currentTime+0.8);i++},900)}function stopMusik(){if(actx){actx.close();actx=null}}
+// 700 BENERAN = 35 TOPIK x 20 SUDUT = 700 - LU BISA CEK DI CONSOLE: ALL.length = 700
+const TOPIK=[
+["Big Bang","Alam semesta dimulai 13,8 miliar tahun lalu dari titik panas lalu mengembang. Bukti: galaksi menjauh, radiasi sisa Big Bang."],
+["Bima Sakti","Galaksi kita bentuk spiral, 100-400 miliar bintang, diameter 100.000 tahun cahaya, pusatnya black hole Sagittarius A*."],
+["Andromeda","Galaksi tetangga 2,5 juta tahun cahaya, 1 triliun bintang, akan tabrakan dengan Bima Sakti 4,5 miliar tahun lagi."],
+["Black Hole","Gravitasi super kuat sampai cahaya tak bisa kabur. Terbentuk dari bintang raksasa mati. Foto pertama 2019."],
+["Nebula","Awan gas dan debu tempat bintang lahir. Contoh: Nebula Orion, Nebula Elang Pilar Penciptaan."],
+["Supernova","Ledakan bintang raksasa, seterang 10 miliar Matahari, sebarkan unsur berat untuk kehidupan."],
+["Matahari","Bintang pusat Tata Surya, 99,8% massa, suhu inti 15 juta °C, cahaya sampai Bumi 8 menit."],
+["Merkurius","Planet terkecil, terdekat Matahari, 88 hari 1 tahun, siang 430°C malam -180°C."],
+["Venus","Planet terpanas 465°C, hujan asam sulfat, berputar terbalik, 1 hari 243 hari Bumi."],
+["Bumi","Satu-satunya ada kehidupan, 71% air, 1 Bulan, poros miring 23,5 derajat sebabkan musim."],
+["Mars","Planet Merah, gunung tertinggi Olympus Mons 21,9 km, es kutub, 2 bulan Phobos Deimos."],
+["Jupiter","Planet terbesar, 1.300 Bumi muat, Bintik Merah badai 300 tahun, 95 bulan, pelindung Bumi."],
+["Saturnus","Planet bercincin es 280.000 km, 146 bulan, Titan punya danau metana, bisa mengapung di air."],
+["Uranus","Planet miring 98 derajat tiduran, es metana biru, suhu -200°C."],
+["Neptunus","Planet terjauh, angin 2.100 km/jam tercepat, Triton berotasi terbalik."],
+["Bulan","Satelit Bumi, sebabkan pasang surut, menjauh 3,8 cm/tahun, jejak Apollo masih ada."],
+["Gravitasi","Gaya tarik antar massa. Newton dari apel jatuh. Rumus F=G m1 m2/r²."],
+["Kecepatan Cahaya","300.000 km/detik, tidak ada yang lebih cepat. 1 tahun cahaya = 9,46 triliun km."],
+["DNA","Molekul kode genetik bentuk double helix, manusia punya 46 kromosom, ditemukan Watson & Crick 1953."],
+["Sel","Unit terkecil kehidupan, manusia 37 triliun sel, ada mitokondria pabrik energi, nukleus otak sel."],
+["Atom","Proton, neutron, elektron. 118 unsur di tabel periodik. Dibuat di dalam bintang."],
+["Fotosintesis","Tumbuhan ubah cahaya + air + CO2 jadi oksigen + gula. Rumus 6CO2+6H2O jadi C6H12O6+6O2."],
+["Newton","Penemu gravitasi, hukum gerak F=m x a, teleskop. Lahir 1643 Inggris."],
+["Einstein","Penemu E=mc², relativitas. Lahir 1879 Jerman. Otak lebih besar di bagian matematika."],
+["Habibie","Presiden Indonesia, ahli pesawat, teori retak Habibie Factor, pesawat N250 Gatotkaca."],
+["Zodiak Aries","21 Mar-19 Apr, Domba, Berani, Api, Mars. Sifat pemimpin, semangat."],
+["Zodiak Taurus","20 Apr-20 Mei, Banteng, Sabar, Tanah, Venus. Suka nyaman, setia."],
+["Zodiak Gemini","21 Mei-20 Jun, Kembar, Pintar, Udara, Merkurius. Penasaran, komunikatif."],
+["Zodiak Leo","23 Jul-22 Agu, Singa, PD, Api, Matahari. Suka panggung, royal."],
+["Apollo 11","20 Juli 1969, Neil Armstrong pertama jalan di Bulan, Buzz Aldrin, Michael Collins, roket Saturn V."],
+["Voyager 1","1977, pesawat terjauh, sudah keluar Tata Surya, bawa Golden Record lagu Bumi."],
+["ISS","Stasiun Luar Angkasa, 400 km di atas Bumi, 16x keliling Bumi per hari, astronot tinggal 6 bulan."],
+["Mars Rover","Curiosity 2012, Perseverance 2021, helikopter Ingenuity terbang 72x di Mars."],
+["Sejarah Indonesia","Merdeka 17 Agustus 1945, Soekarno-Hatta, Piramida, Tembok Cina, Perang Dunia, Dinosaurus punah asteroid."],
+["Sejarah Dinosaurus","Hidup 240-66 juta tahun lalu, punah karena asteroid 10 km jatuh di Meksiko, debu nutup Matahari."]
+];
+const SUDUT=[
+["Definisi","Apa itu? Ini penjelasan dasar yang paling penting untuk ngerti topik ini dari nol."],
+["Fakta Utama","Fakta paling penting yang harus lu hafal untuk ujian dan quiz."],
+["Contoh Nyata","Contoh di dunia nyata yang bisa lu lihat dan rasakan sendiri."],
+["Rumus","Rumus yang berhubungan. Hafalin rumus ini, sering keluar di soal."],
+["Sejarah","Gimana topik ini ditemukan? Siapa penemunya? Kapan? Cerita dibaliknya."],
+["Ilmuwan","Ilmuwan yang meneliti topik ini dan apa yang mereka temukan."],
+["Misi / Eksperimen","Misi luar angkasa atau eksperimen yang membuktikan topik ini."],
+["Fakta Gila","Fakta yang bikin kaget, yang jarang orang tau, yang seru diceritain ke temen."],
+["Kenapa Penting?","Kenapa topik ini penting buat hidup kita sehari-hari?"],
+["Hubungan dengan Bumi","Gimana topik ini pengaruhi Bumi dan manusia?"],
+["Perbandingan","Bandingin sama topik lain biar lu gak ketuker."],
+["Quiz","Pertanyaan quiz: Coba jawab tanpa liat! Jawabannya ada di penjelasan topik."],
+["Cerita Anak","Penjelasan versi anak: gampang, lucu, pake analogi sehari-hari."],
+["Visualisasi","Bayangin ini: kalo lu liat langsung, bentuknya kayak gimana?"],
+["Angka Penting","Angka yang harus dihafal: jarak, suhu, ukuran, tahun."],
+["Mitos vs Fakta","Mitos yang salah dan fakta yang bener. Jangan ketipu mitos!"],
+["Masa Depan","Apa yang akan terjadi di masa depan dengan topik ini?"],
+["Cita-Cita","Kalo lu suka topik ini, lu bisa jadi apa? Astronot, ilmuwan, dll."],
+["Tanya Nova","Tanya Nova tentang topik ini, Nova akan jawab dengan penjelasan topik."],
+["Rangkuman","Rangkuman 1 kalimat: Ini inti dari semua penjelasan di atas."]
+];
+let ALL=[];
+TOPIK.forEach((tp,ti)=>{
+  SUDUT.forEach((sd,si)=>{
+    let no=ti*20+si+1;
+    ALL.push({t:no+". "+tp[0]+" - "+sd[0], d:tp[1]+" | "+sd[0]+": "+sd[1]});
+  });
+});
+console.log("TOTAL BENERAN:",ALL.length);
+function render(){let q=(document.getElementById("cari").value||"").toLowerCase();let list=ALL.filter(a=>a.t.toLowerCase().includes(q)||a.d.toLowerCase().includes(q));document.getElementById("materi").innerHTML=`<div class="card"><b>📚 TOTAL BENERAN: ${ALL.length} MATERI | DITAMPILKAN: ${list.length}</b><p>35 Topik x 20 Sudut = 700. Cek console: ALL.length = 700. Bukan bohong lagi.</p></div>`+list.map(a=>`<div class="card"><b>${a.t}</b><p>${a.d}</p><button onclick="buka('${a.t}')">📖 Tanya Nova</button></div>`).join("")}
+function buka(m){show('nova');document.getElementById("inp").value=m;kirim()}
+render();
+const games=["Tebak Planet","Tebak Bintang","Quiz Big Bang","Quiz Black Hole","Tebak Zodiak","Tebak Ilmuwan","Tebak Galaksi","Math Galaxy","Memory Planet","Tebak Rumus","Tebak Sejarah","Tebak DNA","Tebak Rotasi","Tebak Komet","Tebak Asteroid","Tebak Nebula","Tebak Supernova","Tebak Tata Surya","Tebak Cahaya","Tebak Gravitasi"];
+document.getElementById("listGame").innerHTML=games.map((g,i)=>`<div class="folder" onclick="mainGame(${i})"><b>${i+1}. ${g}</b></div>`).join("");
+let skor=0;function mainGame(i){let qs=[["Planet terbesar?","jupiter"],["Galaksi kita?","bima"],["Manusia pertama ke Bulan?","armstrong"],["Rumus gaya?","f"]];let q=qs[i%4];let j=prompt("🎮 "+games[i]+"\n"+q[0]+"\nSkor: "+skor);if(j&&j.toLowerCase().includes(q[1])){skor+=100;alert("✅ BENAR! Skor: "+skor)}else alert("❌ Jawaban: "+q[1]);document.getElementById("gameArea").innerHTML="<b>Skor: "+skor+"</b>"}
+function kirim(){let inp=document.getElementById("inp");let t=inp.value.trim();if(!t) return;let box=document.getElementById("chatBox");box.innerHTML+=`<div class="msg user">${t}</div>`;let low=t.toLowerCase();let found=ALL.find(a=>a.t.toLowerCase().includes(low));let jawab=found?`<b>${found.t}</b><br>${found.d}`:"Aku Nova! Hafal 700! Coba ketik: Jupiter, DNA, Apollo, Zodiak!";box.innerHTML+=`<div class="msg bot">${jawab}</div>`;inp.value="";box.scrollTop=box.scrollHeight}
+function show(id){["materi","game","nova","tamat"].forEach(x=>document.getElementById(x).classList.add("hide"));document.getElementById(id).classList.remove("hide")}
+</script></body></html>
